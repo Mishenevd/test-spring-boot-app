@@ -4,6 +4,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 @RestController
 class TestController {
 
@@ -25,5 +28,10 @@ class TestController {
     @GetMapping("/file")
     String file(@RequestParam(name = "path", required = false) String path) {
         return "Requested file path: " + path;
+    }
+
+    @GetMapping("/read-file")
+    String readFile(@RequestParam(name = "path") String path) throws Exception {
+        return Files.readString(Path.of(path));
     }
 }
